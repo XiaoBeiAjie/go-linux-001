@@ -2,7 +2,7 @@
 
 这是 `go-linux-001-lab` 的练习版。
 
-目标不是照抄老项目，而是自己实现一个最小 toy kernel：
+目标不是照抄老项目，而是自己实现一个逐步扩展的 toy kernel：
 
 - 创建 `Kernel`
 - 创建 `Process`
@@ -10,6 +10,7 @@
 - 用调度器运行 `Runnable` 进程
 - 通过 `Context` 暴露受控 syscall
 - 让 `SysWrite` 通过 kernel 输出
+- 模拟进程生命周期：`Fork`、`Exit`、`Wait`、zombie 回收
 
 ## 怎么练
 
@@ -19,7 +20,11 @@
 go test ./...
 ```
 
-第一次测试应该失败。按失败信息和代码里的 `TODO` 逐步实现。
+第一次测试可能失败。按失败信息、代码里的 `TODO` 和文档路线逐步实现。
+
+## Step 1: Kernel Boot + Scheduler
+
+目标：跑通一个最小内核，能创建 `init` 进程并执行 `SysWrite`。
 
 建议顺序：
 
@@ -30,6 +35,25 @@ go test ./...
 5. 实现 `runProcess`
 6. 实现 `Context.PID`
 7. 实现 `Context.SysWrite`
+
+详细说明见 [docs/implementation-guide.md](docs/implementation-guide.md)。
+
+## Step 2: Process Lifecycle
+
+目标：理解父子进程、退出码、等待和 zombie 回收。
+
+建议顺序：
+
+1. 给 `ProcessState` 增加 `Zombie`
+2. 给 `Process` 增加 `ParentPID` 和 `ExitCode`
+3. 把 `Spawn` 底层抽出成 `spawnProcess(parentPID, name, program)`
+4. 实现 `Context.ParentPID`
+5. 实现 `Context.Fork`
+6. 实现 `Context.Exit`
+7. 实现 `Context.Wait`
+8. 补测试覆盖 fork、exit、wait、zombie 回收
+
+详细路线见 [docs/step-2-process-lifecycle.md](docs/step-2-process-lifecycle.md)。
 
 每完成一步都运行：
 

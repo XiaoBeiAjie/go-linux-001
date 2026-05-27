@@ -49,3 +49,5 @@ New Kernel
 - 每个类型职责清楚
 
 暂时不要实现 goroutine、真实并发、抢占式调度、文件系统或内存管理。
+
+下一步进入 [Step 2: Process Lifecycle](step-2-process-lifecycle.md)。
